@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Funseekers Boat Charters</title>
+<meta name="claude:search" content="Website design for Funseekers Boat Charters on Lake Lewisville, Texas: private boat rentals with a captain for birthdays, bachelorette parties, sunset cruises and company outings. Visitors pick a group size to see which boats fit, compare weekday and weekend rates, and read what every charter includes and the FAQs. Black background with bright blue and pink accents and lake photos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Michroma&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+
+.bookcard{background:var(--char);border:1px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:0 30px 80px rgba(136,34,240,.25);max-width:480px;justify-self:end;width:100%}
+@media(max-width:900px){.bookcard{justify-self:stretch;max-width:none}}
+.bimg{aspect-ratio:16/6;background:url(assets/bachelorette.jpg) center/cover}
+.bin{padding:24px 26px 28px;display:grid;gap:14px}
+.bin h3{margin:0}
+.bin label{display:grid;gap:6px;font:400 11px Michroma,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--gray)}
+.bin input,.bin select{background:#0b0b10;border:1px solid #3a3a48;border-radius:12px;color:#fff;font:700 16px Montserrat,Arial,sans-serif;height:50px;padding:0 14px;width:100%;color-scheme:dark}
+.bin .btn{width:100%;margin-top:4px}
+.deal{display:flex;gap:0;align-items:stretch;margin-top:28px;max-width:640px;border-radius:22px;overflow:hidden;background:var(--char);border:1px solid var(--line);box-shadow:0 18px 50px rgba(255,61,184,.18)}
+.deal-amt{flex:none;position:relative;background:linear-gradient(160deg,#FFD23F 0%,#FF3DB8 100%);color:#000;padding:18px 26px;text-align:center;display:grid;align-content:center;line-height:1}
+.deal-amt::after{content:"";position:absolute;right:-9px;top:0;bottom:0;width:18px;background:radial-gradient(circle at 9px 12px,var(--char) 6px,transparent 6.5px) 0 0/18px 24px repeat-y}
+.deal-amt small{display:block;font:800 11px Montserrat,Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em}
+.deal-amt b{display:block;font:800 58px/1 Montserrat,Arial,sans-serif;margin:4px 0;letter-spacing:-.02em}
+.deal-amt sup{font-size:26px;vertical-align:top;position:relative;top:6px;margin-right:2px}
+.deal-txt{padding:18px 22px 18px 30px;display:grid;align-content:center}
+.deal-txt b{font:800 22px/1.25 Montserrat,Arial,sans-serif;text-wrap:balance}
+.deal-txt p{margin:6px 0 0;color:#d6d8e0;font-size:15px}
+@media(max-width:520px){.deal{flex-direction:column}.deal-amt::after{display:none}.deal-txt{padding:18px 20px}}
+/* packages */
+.pk .ph{aspect-ratio:4/3}
+.pk h3{font-size:20px;margin-bottom:6px}
+/* fleet */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;justify-content:center}
+.filters button{background:transparent;border:1.5px solid #3a3a48;color:#fff;border-radius:999px;padding:10px 18px;font:700 14px Montserrat,Arial,sans-serif;cursor:pointer;min-height:44px}
+.filters button.on{background:#fff;color:#000;border-color:#fff}
+.boat{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr) minmax(0,260px);background:var(--char);border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-bottom:16px}
+@media(max-width:900px){.boat{grid-template-columns:minmax(0,1fr)}}
+.boat .ph,.boat .ph-empty{height:100%;min-height:200px;background-size:cover;background-position:center;aspect-ratio:auto}
+.boat .info{padding:24px 26px}
+.boat .info h3{margin:10px 0 8px}
+.boat .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.boat .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.boat .rates{background:#0b0b10;border-left:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:8px}
+@media(max-width:900px){.boat .rates{border-left:0;border-top:1px solid var(--line)}}
+.rates table{width:100%;border-collapse:collapse;font-size:15px}
+.rates td{padding:6px 0;border-bottom:1px solid #22222c}
+.rates td:last-child{text-align:right;font:800 18px Montserrat,Arial,sans-serif}
+.pp{color:var(--sun);font:700 14px Montserrat,Arial,sans-serif}
+.pay{font-size:12.5px;color:var(--gray)}
+.empty-note{display:none;background:var(--char);border:1px dashed #444;border-radius:18px;padding:24px;text-align:center}
+/* included */
+.inc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.inc div{display:flex;gap:16px;align-items:flex-start;background:var(--char);border:1px solid var(--line);border-radius:18px;padding:22px}
+.inc svg{width:40px;height:40px;flex:none}
+.inc b{display:block;font:800 18px Montserrat,Arial,sans-serif;margin-bottom:4px}
+.inc p{margin:0;color:var(--gray);font-size:15.5px}
+/* lake */
+.lakeband{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+@media(max-width:860px){.lakeband{grid-template-columns:minmax(0,1fr)}}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.nums b{display:block;font:800 clamp(30px,3.6vw,44px)/1 Montserrat,Arial,sans-serif;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nums span{color:var(--gray);font-size:14px}
+.lakeimg{border-radius:24px;min-height:340px;background:url(assets/party-cove-1.jpg) center/cover;border:1px solid var(--line)}
+/* club promo */
+.promo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);border-radius:28px;overflow:hidden;background:linear-gradient(135deg,#0A26C2,#8822F0 55%,#C800A1)}
+@media(max-width:860px){.promo{grid-template-columns:minmax(0,1fr)}}
+.promo .in{padding:44px}
+.promo .ph{background:url(assets/high-five.jpg) center/cover;min-height:300px}
+.promo .big{font:800 clamp(56px,7vw,96px)/0.9 Montserrat,Arial,sans-serif;color:var(--sun)}
+/* quotes */
+.quote{background:var(--char);border:1px solid var(--line);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:16px}
+.quote p{font-size:17px;margin:0}
+.quote p::before{content:"\201C";display:block;font:800 54px/0.6 Montserrat,Arial,sans-serif;color:var(--pink);margin-bottom:12px}
+.quote b{margin-top:auto;font-family:Montserrat,Arial,sans-serif}
+.quote .stars{color:var(--sun);letter-spacing:3px}
+.marti{color:#FF6B7A;font-size:13px;font-weight:700}
+.marti::before{content:"MARTI TO CONFIRM: ";font-family:Michroma,Arial,sans-serif;font-size:10px;letter-spacing:.1em}
+</style>
+</head>
+<body>
+
+<div class="switch"><div class="wrap"><span>Funseekers</span><a href="index.html">Boat &amp; Social Club</a><a class="on" href="charters.html">Boat Charters</a></div></div>
+<header class="hdr">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Funseekers Boat Charters home"><img src="assets/logo-charters.svg" alt="Funseekers Boat Charters"></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+    <nav class="nav" id="nav">
+      <a href="#fleet">Our Boats</a>
+      <a href="#packages">Charters</a>
+      <a href="#included">What&rsquo;s Included</a>
+      <a href="#lake">Lake Lewisville</a>
+      <a href="#faq">FAQ</a>
+      <a href="#">Account</a>
+      <a class="btn btn-pink btn-sm" href="#fleet">Book Your Boat</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="lbl sun">Private charters &middot; Lake Lewisville</span>
+        <h1>Plan Your Day on <span class="grad">Lake Lewisville</span></h1>
+        <p class="lead">Your own boat, your own crew, your own day. Pick a party boat for up to 50 guests, a cruiser, a sailing catamaran or a ski boat. A licensed captain, fuel and a floating mat come with every charter.</p>
+        <div class="deal">
+          <div class="deal-amt"><small>Party boats from</small><b><sup>$</sup>34</b><small>per person</small></div>
+          <div class="deal-txt"><b>Bring the whole crew and split the cost</b><p>A 50-guest party boat on a weekday is $1,675, about $34 each. Captain and fuel included.</p></div>
+        </div>
+      </div>
+      <form class="bookcard" id="book">
+        <div class="bimg" role="img" aria-label="A bachelorette group celebrating on a party boat at sunset"></div>
+        <div class="bin">
+          <h3>Find your boat</h3>
+          <label>Guests<input type="number" id="guests" min="1" max="50" value="20" inputmode="numeric"></label>
+          <label>Date<input type="date" id="date"></label>
+          <label>Leave the dock<select id="slot"><option>9:30 AM</option><option selected>1:00 PM</option><option>4:30 PM</option><option>8:00 PM</option></select></label>
+          <button class="btn btn-pink" type="submit">Find My Boat</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="packages">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="lbl">A package for every party</span>
+      <h2>What are you celebrating?</h2>
+      <p class="lead" style="max-width:none;font-size:18px">Every occasion deserves its own day on the water. Pick a package, or tell us what you have in mind and we&rsquo;ll build a custom charter.</p>
+    </div>
+    <div class="grid g4" id="pk"></div>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="lbl pink">Effortless planning</span>
+      <h2>Book your charter in minutes</h2>
+    </div>
+    <div class="grid g3">
+      <div class="card stepx"><div class="sx-top"><span class="num">1</span><span class="ico"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span></div><h3>Pick your boat</h3><p class="muted">Choose the right size boat for your group and check live availability for your date.</p></div>
+      <div class="card stepx"><div class="sx-top"><span class="num">2</span><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span></div><h3>Customize your trip</h3><p class="muted">Choose a 3-hour time slot, then add water toys or an occasion package.</p></div>
+      <div class="card stepx"><div class="sx-top"><span class="num">3</span><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span></div><h3>Pay online</h3><p class="muted">Pay by card, or split it into smaller payments with Affirm or Klarna.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="fleet">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="lbl lake">Our fleet</span>
+      <h2>Find the right boat for your group</h2>
+      <p class="lead" id="fleetLead">Every charter runs 3 hours with a licensed captain. Filter by group size, or use the search above.</p>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div id="boats"></div>
+    <div class="empty-note" id="none"><h3>That&rsquo;s a big group!</h3><p class="muted">For more than 50 guests, contact us and we&rsquo;ll pair two boats or set up a raft-up.</p><a class="btn btn-pink btn-sm" href="#contact">Contact us</a></div>
+    <p class="sample">Boat photos: add a real photo of each boat from Marti&rsquo;s &ldquo;Our Boat Pictures&rdquo; albums. Rates are from funseekersboatcharters.com.</p>
+  </div>
+</section>
+
+<section class="band" id="included">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="lbl">All-inclusive fun</span>
+      <h2>Everything you need, already on board</h2>
+      <p class="lead">Your charter price covers the boat, the captain and the gear. Bring your people, your snacks and your playlist, and we&rsquo;ll take care of the rest. Beer and wine on board are welcome; a cup charge applies.</p>
+    </div>
+    <div class="inc" id="inc"></div>
+  </div>
+</section>
+
+<section id="lake">
+  <div class="wrap lakeband">
+    <div>
+      <span class="lbl">Discover the jewel of North Texas</span>
+      <h2>The biggest lake in DFW, 30 minutes from Dallas</h2>
+      <p class="lead">Open coves, sandbar raft-ups and glassy sunset water. Our captains know every inch of Lake Lewisville, so you just show up.</p>
+      <div class="nums"><div><b>29,000</b><span>acres of water</span></div><div><b>233</b><span>miles of shoreline</span></div><div><b>30 min</b><span>from Dallas</span></div></div>
+    </div>
+    <div class="lakeimg" role="img" aria-label="Boats rafted up in Party Cove"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="promo">
+      <div class="in">
+        <span class="lbl" style="color:#fff">Out on the lake every week?</span>
+        <div class="big">50% off</div>
+        <h2 style="margin-top:14px">Join the Boat &amp; Social Club</h2>
+        <p style="max-width:52ch">Members get a promo code for half off a party boat charter, any weekday from March 15 to December 15 (holidays excluded), plus boats at the dock, lake parties and cruises all year.</p>
+        <a class="btn" style="background:#fff;color:#000" href="index.html">See the club</a>
+      </div>
+      <div class="ph" role="img" aria-label="Friends high-fiving on a boat"></div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="lbl sun">Happy sailors</span>
+      <h2>What our guests say</h2>
+    </div>
+    <div class="grid g3">
+      <div class="quote"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><p>We booked the party boat for my sister&rsquo;s bachelorette and it was perfect. The captain found a great cove, and the slide was a hit.</p><b>Ashley M. &middot; Bachelorette party</b></div>
+      <div class="quote"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><p>Took our sales team out for an afternoon instead of another dinner. Booking took five minutes and everyone&rsquo;s still talking about it.</p><b>Ryan P. &middot; Company outing</b></div>
+      <div class="quote"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><p>Sunset cruise for our tenth anniversary. Calm water, great music, and a captain who knew exactly where to go.</p><b>Carla &amp; Jim S. &middot; Anniversary cruise</b></div>
+    </div>
+    <p class="sample">Sample quotes for layout only. Swap in real Google reviews before launch.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="lbl">Why Funseekers</span>
+      <h2>Why choose Funseekers Boat Charters</h2>
+    </div>
+    <div class="grid g4">
+      <div class="card"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h3 style="margin-top:16px">Licensed &amp; Insured Captains</h3><p class="muted">Licensed captains who know every cove of Lake Lewisville drive every trip.</p></div>
+      <div class="card"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg></span><h3 style="margin-top:16px">A Well-Kept, Clean Fleet</h3><p class="muted">Every boat is serviced and cleaned before each charter, so it&rsquo;s ready when you are.</p></div>
+      <div class="card"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg></span><h3 style="margin-top:16px">All-In Pricing, No Surprises</h3><p class="muted">Captain, fuel and amenities are included, with no fuel charges at the end of the day.</p></div>
+      <div class="card"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="1.5"/><path d="M3 13h18M12 9v12M12 9s-1-5-4-5-3 4 0 5h4zM12 9s1-5 4-5 3 4 0 5h-4z"/></svg></span><h3 style="margin-top:16px">Gift a Day on the Water</h3><p class="muted">Funseekers Boat Charters gift cards are 15% off right now. <a href="#">Buy a gift card</a></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap" style="max-width:900px">
+    <div class="sec-head">
+      <span class="lbl">FAQ</span>
+      <h2>Boat charter FAQs</h2>
+    </div>
+    <div id="faqs"></div>
+  </div>
+</section>
+
+<section class="contact center" id="contact">
+  <div class="wrap">
+    <h2>Pick how you want to reach us</h2>
+    <p>Chat, text and email go to one inbox. Calls ring our reservations team directly.</p>
+    <div class="copts" id="copts"></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="cols">
+      <div><a class="logo" href="#top"><img src="assets/logo-charters.svg" alt="Funseekers Boat Charters"></a><p>Premium boat charters on Lake Lewisville. We handle the boat and captain; you make the memories.</p></div>
+      <div><h4>Charters</h4><a href="#fleet">Our boats</a><a href="#packages">Packages</a><a href="#included">What&rsquo;s included</a><a href="#">Gift cards</a></div>
+      <div><h4>Funseekers</h4><a href="index.html">Boat &amp; Social Club</a><a href="#faq">FAQ</a><a href="#">Waivers &amp; releases</a><a href="#">Account login</a></div>
+      <div><h4>Contact</h4><span style="overflow-wrap:anywhere">(945) 325-8098<br>reservations@teamfunseekers.com</span><p class="marti" style="margin-top:10px">Departure point for each boat (Sam&rsquo;s Dock or Arrowhead Park Ramp).</p></div>
+    </div>
+    <div class="base">&copy; 2027 Funseekers Boat Charters &middot; Privacy &middot; Terms</div>
+  </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'$'+n.toLocaleString('en-US');
+
+const mb=$('#menuBtn'),nav=$('#nav');
+mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+nav.addEventListener('click',e=>{if(e.target.closest('a'))nav.classList.remove('open')});
+
+/* packages */
+const PK=[['Bachelor & Bachelorette Parties','The pre-wedding celebration everyone will talk about.','bachelorette'],['Birthday Parties','Make a splash on your big day.','birthday'],['Sunset Cruises','Golden hour on the water, Texas style.','sunset-toast'],['Party Cove Days','Join the floating fun in the lake’s famous cove.','party-cove-2'],['Company Outings','Team days and client events your people will remember.','company'],['Family Days','Swimming, tubing and floating with the whole family.',''],['Anniversaries & Date Nights','A private cruise for two, or a toast with your closest friends.','celebration'],['Holiday Weekends','Memorial Day, Fourth of July and Labor Day. Book early.','high-five']];
+$('#pk').innerHTML=PK.map(p=>`<article class="card photo pk">${p[2]?`<div class="ph" style="background-image:url(assets/${p[2]}.jpg)" role="img" aria-label="${esc(p[0])}"></div>`:`<div class="ph-empty" style="position:relative"><span class="needphoto">Need photo</span>Family day on the boat</div>`}<div class="in"><h3>${esc(p[0])}</h3><p class="muted">${esc(p[1])}</p></div></article>`).join('');
+
+/* fleet */
+const B=[
+{n:'Party Boat with Slide',cap:50,type:'party',w:1675,sa:1925,su:1725,d:'Double deck with a slide, jump platform, floating mat, grill and sound system. Our #1 seller.',img:'party-cove-2',op:true,feat:['Slide','Double deck','Grill']},
+{n:'Party Boat with Slide (second boat)',cap:50,type:'party',w:1675,sa:1925,su:1725,d:'The twin of our best seller. Book both for groups up to 100.',img:'',op:true,feat:['Slide','Double deck','Pair for 100']},
+{n:'Party Boat',cap:40,type:'party',w:1175,sa:1385,su:1250,d:'A spacious single-deck party boat with bench seating and a bar.',img:'',op:true,feat:['Single deck','Bar']},
+{n:'Party Boat',cap:30,type:'party',w:975,sa:1175,su:1050,d:'Captain and crew plus a free swim mat for a laid-back day in the cove.',img:'',op:true,feat:['Swim mat','Shade']},
+{n:'26′ Deck Boat (Tube & Ski)',cap:15,type:'small',w:450,sa:550,su:500,d:'Wraparound seating and a tow point for tubing. The best value on the water for families.',img:'',feat:['Tubing','Wraparound seating']},
+{n:'38′ Express Cruiser',cap:12,type:'cruise',w:795,sa:995,su:845,d:'A big cockpit, wet bar and air-conditioned cabin. Smooth enough to hold a conversation at cruising speed.',img:'big-boat',feat:['A/C cabin','Wet bar']},
+{n:'35′ Sailing Catamaran',cap:8,type:'cruise',w:795,sa:995,su:845,d:'Two hulls, no heeling and the quietest day on the lake. Wide decks and a shaded cockpit.',img:'',feat:['Sail','Trampolines']},
+{n:'28′ Go-Fast Boat',cap:6,type:'small',w:600,sa:700,su:650,d:'A genuine American muscle boat with acceleration you feel in your chest.',img:'',feat:['Speed','Five seats']}];
+const F=[['all','All boats'],['s','Up to 15'],['m','16 to 50'],['party','Party boats'],['cruise','Cruisers & sail']];
+const fl=$('#filters');
+fl.innerHTML=F.map((f,i)=>`<button type="button" data-f="${f[0]}" class="${i?'':'on'}">${f[1]}</button>`).join('');
+function draw(test,lead,sortUp){
+  const list=B.filter(test);
+  if(sortUp)list.sort((a,b)=>a.cap-b.cap);
+  $('#boats').innerHTML=list.map(b=>`<article class="boat">
+    ${b.img?`<div class="ph" style="background-image:url(assets/${b.img}.jpg)" role="img" aria-label="${esc(b.n)}"></div>`:`<div class="ph-empty" style="position:relative"><span class="needphoto">Need photo</span>Photo of this exact boat</div>`}
+    <div class="info"><span class="tag ${b.type==='party'?'pink':b.type==='cruise'?'lake':'aqua'}">Up to ${b.cap} guests</span><h3>${esc(b.n)}</h3><p class="muted" style="margin:0">${esc(b.d)}</p><div class="meta chips">${b.feat.map(x=>`<span>${esc(x)}</span>`).join('')}${b.op?'<span>Operated by Sam’s Dock</span>':''}</div></div>
+    <div class="rates"><table><tr><td>Mon–Fri</td><td>${money(b.w)}</td></tr><tr><td>Saturday</td><td>${money(b.sa)}</td></tr><tr><td>Sunday</td><td>${money(b.su)}</td></tr></table>
+    <span class="pp">About ${money(Math.round(b.w/b.cap))} a person, weekdays</span>
+    <a class="btn btn-pink btn-sm" href="#">Book now</a><span class="pay">Pay later with Affirm or Klarna</span></div></article>`).join('');
+  $('#none').style.display=list.length?'none':'block';
+  if(lead)$('#fleetLead').textContent=lead;
+}
+const tests={all:()=>true,s:b=>b.cap<=15,m:b=>b.cap>15,party:b=>b.type==='party',cruise:b=>b.type==='cruise'};
+draw(tests.all);
+fl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fl.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));draw(tests[b.dataset.f])});
+$('#book').addEventListener('submit',e=>{e.preventDefault();const g=Math.max(1,+$('#guests').value||1);fl.querySelectorAll('button').forEach(x=>x.classList.remove('on'));
+  draw(b=>b.cap>=g,`Boats that fit ${g} guest${g>1?'s':''}, leaving at ${$('#slot').value}. Smallest fit shown first.`,true);
+  document.getElementById('fleet').scrollIntoView();});
+
+/* included */
+const S='fill="none" stroke="#2EE6D6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
+const INC=[['<circle cx="12" cy="5" r="2.2"/><path d="M12 7.2V21M5 13a7 7 0 0 0 14 0M8 10h8"/>','Licensed captain','A licensed, insured captain who knows Lake Lewisville drives, anchors and gets you home.'],['<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>','Fuel included','No fuel stops and no surprise charges at the end of the day.'],['<rect x="3" y="8" width="18" height="8" rx="2"/><path d="M3 12h18"/>','18′ floating mat','A giant lily pad mat for lounging, jumping and floating in the cove.'],['<rect x="4" y="8" width="16" height="11" rx="1.5"/><path d="M4 12h16M9 8V5h6v3"/>','Large cooler','Room for your drinks and snacks, ready when you board.'],['<path d="M4 10v4h4l5 4V6L8 10H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>','Bluetooth sound','Connect your phone and play your own music all day.'],['<path d="M8 3h8l2 4v13H6V7l2-4z"/><path d="M12 3v17M6 12h12"/>','Life vests, all sizes','Coast Guard approved vests for every guest, from kids to adults.']];
+$('#inc').innerHTML=INC.map(i=>`<div><svg viewBox="0 0 24 24" ${S}>${i[0]}</svg><span><b>${i[1]}</b><p>${i[2]}</p></span></div>`).join('');
+
+/* faq */
+const M=t=>`<span class="marti">${t}</span>`;
+const FQ=[
+['How much does it cost to rent a boat on Lake Lewisville?','Charters start at $450 for a 3-hour weekday trip on our 15-guest deck boat. Party boats for 30 to 50 guests run $975 to $1,925 depending on the boat and the day, about $34 a person on a weekday for a full 50-guest boat.'],
+['What’s included in a charter?','Every charter includes a licensed captain, fuel, an 18-foot floating mat, a large cooler, a Bluetooth sound system and life vests in all sizes.'],
+['How many people can you take?','Our fleet runs from 6-guest speed boats to party boats for 50, and two party boats can pair up for 100. Enter your group size in the search and you’ll see only the boats that fit.'],
+['How long is a charter, and what times are available?','Charters run 3 hours in four daily slots: 9:30am to 12:30pm, 1 to 4pm, 4:30 to 7:30pm, and 8 to 11pm. '+M('Longer or full-day options.')],
+['Do I need to drive the boat?','Every charter comes with a licensed captain who drives, anchors and gets you home, so your whole group can relax.'],
+['Can we bring drinks and food?','Beer and wine on board are welcome; a cup charge applies. Bring your own snacks and food, and use the cooler on board.'],
+['Can we swim during the charter?','Yes. Your captain will anchor in a calm cove, like Party Cove, so you can swim and float on the mat.'],
+['Are kids allowed?','Kids are welcome, and we have life vests in every size. '+M('Any age rules for night slots.')],
+['How far ahead should I book?','Holiday weekends and summer Saturdays go first, so book as early as you can. Weekdays often have openings on short notice.'],
+['Can I pay later?','Yes. Choose Affirm or Klarna at checkout to split your charter into smaller payments.'],
+['Do Boat & Social Club members get a discount?','Yes. Members get a promo code for 50% off a party boat charter, any weekday from March 15 to December 15, holidays excluded.'],
+['What happens if the weather is bad?',M('Weather and rescheduling policy.')],
+['What is your cancellation policy?',M('Deposit and cancellation policy.')],
+['Where do charters leave from?',M('Departure point for each boat (Sam’s Dock or Arrowhead Park Ramp).')],
+['Can I give a charter as a gift?','Yes. Funseekers Boat Charters gift cards are available online, currently 15% off.']];
+$('#faqs').innerHTML=FQ.map(q=>`<details class="q"><summary>${esc(q[0])}</summary><div class="a">${q[1]}</div></details>`).join('');
+
+/* contact */
+const IC={chat:'<path d="M4 5h16v11H9l-5 4V5z"/>',text:'<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/>',call:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/>',email:'<rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3 7 9 6 9-6"/>'};
+$('#copts').innerHTML=[['chat','Chat','Live on the site','#'],['text','Text','(945) 325-8098','sms:+19453258098'],['call','Call','(945) 325-8098','tel:+19453258098'],['email','Email','reservations@teamfunseekers.com','mailto:reservations@teamfunseekers.com']].map(o=>`<a class="copt" href="${o[3]}"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7">${IC[o[0]]}</svg>${o[1]}<small>${o[2]}</small></a>`).join('');
+}
+</script>
+</body>
+</html>
